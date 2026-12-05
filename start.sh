@@ -27,12 +27,18 @@ else
     fi
 fi
 
-# 2. Check Prisma / SQLite database
+# 2. Create .env from the template on first run
+if [ ! -f ".env" ]; then
+    echo "📝 Creating .env from .env.example..."
+    cp .env.example .env
+fi
+
+# 3. Check Prisma / SQLite database
 if [ ! -f "dev.db" ] && [ ! -f "prisma/dev.db" ]; then
     echo "📦 Initializing database schema with Prisma..."
     npx prisma db push
 fi
 
-# 3. Start Next.js Development Server
+# 4. Start Next.js Development Server
 echo "🌐 Starting Next.js server on http://localhost:3000..."
 npm run dev

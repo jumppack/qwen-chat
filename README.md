@@ -56,6 +56,10 @@ ollama pull qwen3.6:27b
 
 3. **Set Up the Local Database**
    This app uses SQLite and Prisma to save your chat history locally.
+   - Create your local `.env` from the template (`start.sh` does this for you if it's missing):
+     ```bash
+     cp .env.example .env
+     ```
    - Run the Prisma migration to generate the `dev.db` file and build the Prisma client:
      ```bash
      npx prisma db push
